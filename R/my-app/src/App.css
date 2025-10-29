@@ -1,0 +1,174 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* --- NavBar Styling (เหมือนเดิม) --- */
+.navbar {
+  width: 100%;
+  background-color: #1a1a1a;
+  padding: 15px 0;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  margin-bottom: 30px; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navbar-brand {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+/* --- Layout หลัก --- */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bisection-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 คอลัมน์เท่ากัน */
+  gap: 30px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .bisection-container {
+    grid-template-columns: 1fr; /* มือถือให้เป็น 1 คอลัมน์ */
+  }
+}
+
+/* --- Panel ฝั่งซ้าย (Form + Result) --- */
+.calculator-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.calculator-form, .results-display, .history-section {
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.calculator-form h3, .results-display h3, .history-section h3 {
+  margin-top: 0;
+  color: #646cff;
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #ccc;
+}
+
+.form-group input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background-color: #242424;
+  color: white;
+  font-size: 1em;
+}
+
+/* --- Result Display --- */
+.error-message {
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+.result-item p {
+  margin: 8px 0;
+  font-size: 1.1em;
+}
+
+/* --- History Section (ฝั่งขวา) --- */
+.history-section {
+  height: fit-content;
+}
+
+.history-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-section li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #333;
+}
+
+.history-section li:last-child {
+  border-bottom: none;
+}
+
+/* --- Button Styling --- */
+.btn {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.8em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s;
+  width: 100%;
+}
+
+.btn-calculate {
+  background-color: #535bf2;
+  color: white;
+}
+.btn-calculate:hover {
+  background-color: #6a74ff;
+}
+
+.btn-save {
+  background-color: #23a455;
+  color: white;
+  margin-top: 10px;
+}
+.btn-save:hover {
+  background-color: #2ecc71;
+}
+
+.btn-delete {
+  background-color: #d9534f;
+  color: white;
+  width: auto; /* ปุ่ม Delete ไม่ต้องเต็ม 100% */
+  padding: 0.4em 0.8em;
+  font-size: 0.9em;
+}
+.btn-delete:hover {
+  background-color: #e36a66;
+}
